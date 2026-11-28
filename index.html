@@ -17252,8 +17252,7 @@ const barHeight = Math.max(2,
 const x = index * (barWidth + gap);
 const y = (height - barHeight) / 2;
 const barPosition = (x + barWidth / 2) / width;
-const waveformRtl = document.documentElement.dir === 'rtl';
-const barElapsed = waveformRtl ? (1 - barPosition) <= ratio : barPosition <= ratio;
+const barElapsed = barPosition <= ratio; // Arabic playback fill intentionally runs left-to-right in this build.
     ctx.fillStyle = barElapsed ? `rgb(${tint})` : 'rgba(150,150,150,.34)';
     ctx.beginPath();
 if (typeof ctx.roundRect === 'function') ctx.roundRect(x,
@@ -73375,6 +73374,81 @@ body.display-apple .bar .ctl > #play > svg {
   right: auto !important;
   transform: translate(calc(-50% + 1px), -50%) !important;
   transform-origin: 50% 50% !important;
+}
+</style>
+
+
+
+<style id="lahn-1-3-14-playback-progress-direction">
+/* Playback progress uses the same direction for its value, fill and seek handle.
+   The seek row and range input use LTR physical progress in this build, for both locales. Waveform bars are painted by drawSeekWaveform() in matching order. */
+html[dir="rtl"] body .bar .seekrow #seek {
+  direction:ltr !important;
+}
+html[dir="ltr"] body .bar .seekrow #seek {
+  direction:ltr !important;
+}
+
+/* Lahn classic: mirror the painted elapsed portion in RTL. */
+html[dir="rtl"] body.seek-normal:not(.display-spotify):not(.display-apple) .bar .seekrow #seek {
+  background:linear-gradient(to right,
+    var(--tint) 0%,
+    var(--tint) var(--seek-progress,var(--p,0%)),
+    rgba(128,128,128,.38) var(--seek-progress,var(--p,0%)),
+    rgba(128,128,128,.38) 100%) !important;
+}
+html[dir="ltr"] body.seek-normal:not(.display-spotify):not(.display-apple) .bar .seekrow #seek {
+  background:linear-gradient(to right,
+    var(--tint) 0%,
+    var(--tint) var(--seek-progress,var(--p,0%)),
+    rgba(128,128,128,.38) var(--seek-progress,var(--p,0%)),
+    rgba(128,128,128,.38) 100%) !important;
+}
+
+/* Spotify normal seek rail. */
+html[dir="rtl"] body.display-spotify.seek-normal .bar .seekrow #seek {
+  background:linear-gradient(to right,
+    var(--player-progress,#1ed760) 0%,
+    var(--player-progress,#1ed760) var(--seek-progress,var(--p,0%)),
+    var(--player-track,rgba(128,128,128,.35)) var(--seek-progress,var(--p,0%)),
+    var(--player-track,rgba(128,128,128,.35)) 100%) !important;
+}
+html[dir="ltr"] body.display-spotify.seek-normal .bar .seekrow #seek {
+  background:linear-gradient(to right,
+    var(--player-progress,#1ed760) 0%,
+    var(--player-progress,#1ed760) var(--seek-progress,var(--p,0%)),
+    var(--player-track,rgba(128,128,128,.35)) var(--seek-progress,var(--p,0%)),
+    var(--player-track,rgba(128,128,128,.35)) 100%) !important;
+}
+
+/* Apple normal seek rail, with tone-aware monochrome colors. */
+html[dir="rtl"] body.display-apple.seek-normal .bar .seekrow #seek::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,
+    var(--text) 0%,
+    var(--text) var(--seek-progress,var(--p,0%)),
+    color-mix(in srgb,var(--text) 20%,transparent) var(--seek-progress,var(--p,0%)),
+    color-mix(in srgb,var(--text) 20%,transparent) 100%) !important;
+}
+html[dir="ltr"] body.display-apple.seek-normal .bar .seekrow #seek::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,
+    var(--text) 0%,
+    var(--text) var(--seek-progress,var(--p,0%)),
+    color-mix(in srgb,var(--text) 20%,transparent) var(--seek-progress,var(--p,0%)),
+    color-mix(in srgb,var(--text) 20%,transparent) 100%) !important;
+}
+html[dir="rtl"] body.display-apple.seek-normal .bar .seekrow #seek::-moz-range-progress,
+html[dir="ltr"] body.display-apple.seek-normal .bar .seekrow #seek::-moz-range-progress {
+  background:var(--text) !important;
+}
+
+/* RTL progress intentionally mirrors the previous build: fill and waveform progress left-to-right. */
+html[dir="rtl"] body.display-apple:not(.seek-normal) .bar .seekrow #seek,
+html[dir="rtl"] body.display-spotify:not(.seek-normal) .bar .seekrow #seek {
+  direction:ltr !important;
+}
+html[dir="ltr"] body.display-apple:not(.seek-normal) .bar .seekrow #seek,
+html[dir="ltr"] body.display-spotify:not(.seek-normal) .bar .seekrow #seek {
+  direction:ltr !important;
 }
 </style>
 
