@@ -26285,7 +26285,7 @@ addRows([
   'جاهز لفحص مكتبة الموسيقى.|Ready to scan the music library.|Prêt à analyser la bibliothèque musicale.|Listo para analizar la biblioteca musical.|Müzik kitaplığını taramaya hazır.|Bereit, die Musikbibliothek zu prüfen.|Siap memindai pustaka musik.|میوزک لائبریری اسکین کرنے کے لیے تیار۔',
   'إزالة المحدد من مكتبة لحن|Remove selected from Lahn library|Retirer la sélection de la bibliothèque Lahn|Quitar lo seleccionado de la biblioteca Lahn|Seçilenleri Lahn kitaplığından kaldır|Auswahl aus der Lahn-Bibliothek entfernen|Hapus yang dipilih dari pustaka Lahn|منتخب کو لحن لائبریری سے ہٹائیں',
   'تتم إزالة النسخ من مكتبة لحن فقط. لا يتم حذف الملفات الأصلية من الكمبيوتر. اترك نسخة واحدة على الأقل من كل مجموعة.|Only copies are removed from Lahn. Original files on your computer are not deleted. Keep at least one copy in each group.|Seules les copies sont retirées de Lahn. Les fichiers d’origine sur votre ordinateur ne sont pas supprimés. Gardez au moins une copie par groupe.|Solo se quitan las copias de Lahn. Los archivos originales de tu equipo no se borran. Conserva al menos una copia en cada grupo.|Yalnızca kopyalar Lahn’dan kaldırılır. Bilgisayarınızdaki orijinal dosyalar silinmez. Her grupta en az bir kopya bırakın.|Nur Kopien werden aus Lahn entfernt. Originaldateien auf Ihrem Computer werden nicht gelöscht. Behalten Sie pro Gruppe mindestens eine Kopie.|Hanya salinan yang dihapus dari Lahn. File asli di komputer tidak dihapus. Sisakan minimal satu salinan di setiap grup.|صرف کاپیاں لحن سے ہٹائی جاتی ہیں۔ کمپیوٹر کی اصل فائلیں حذف نہیں ہوتیں۔ ہر گروپ میں کم از کم ایک کاپی رکھیں۔',
-  'تشخيص لحن · الإصدار 1.3.5|Lahn diagnostics · Version 1.3.5|Diagnostic Lahn · Version 1.3.5|Diagnóstico de Lahn · Versión 1.3.5|Lahn tanılaması · Sürüm 1.3.5|Lahn-Diagnose · Version 1.3.5|Diagnostik Lahn · Versi 1.3.5|لحن تشخیص · ورژن 1.3.5',
+  'تشخيص لحن · الإصدار 6.3.0|Lahn diagnostics · Version 6.3.0|Diagnostic Lahn · Version 6.3.0|Diagnóstico de Lahn · Versión 6.3.0|Lahn tanılaması · Sürüm 6.3.0|Lahn-Diagnose · Version 6.3.0|Diagnostik Lahn · Versi 6.3.0|لحن تشخیص · ورژن 6.3.0',
   'تصدير تقرير JSON|Export JSON report|Exporter le rapport JSON|Exportar informe JSON|JSON raporunu dışa aktar|JSON-Bericht exportieren|Ekspor laporan JSON|JSON رپورٹ ایکسپورٹ کریں',
   'نسخ ملخص الفحص|Copy scan summary|Copier le résumé du scan|Copiar resumen del análisis|Tarama özetini kopyala|Scan-Zusammenfassung kopieren|Salin ringkasan pemindaian|اسکین کا خلاصہ کاپی کریں',
   'ملكي|Royal|Royal|Real|Kraliyet|Königlich|Royal|شاہی',
@@ -28210,7 +28210,7 @@ return `<button class="chip ${cur ? 'pri' : ''}" data-lang="${code}">${info[0]}<
       <section class="settings-section">
         <h3>${svgIcons.info} حول التطبيق</h3>
         <div class="about-info">
-          <div class="about-row"><span>الإصدار</span><b>1.3.12</b></div>
+          <div class="about-row"><span>الإصدار</span><b>6.3.0</b></div>
           <div class="about-row"><span>عدد الأغاني</span><b>${trackCount}</b></div>
           <div class="about-row"><span>عدد القوائم</span><b>${playlistCount}</b></div>
           <div class="about-row"><span>عدد المفضلة</span><b>${favCount}</b></div>
@@ -63479,7 +63479,7 @@ window.LahnChannelTest = (() => {
 </style>
 <div id="lahnDiagnosticsModal" aria-hidden="true">
  <section class="ld-card" role="dialog" aria-modal="true" aria-labelledby="lahnDiagnosticsTitle">
-  <div class="ld-head"><strong id="lahnDiagnosticsTitle">تشخيص لحن · الإصدار 1.3.5</strong><button type="button" data-ld-close aria-label="إغلاق">×</button></div>
+  <div class="ld-head"><strong id="lahnDiagnosticsTitle">تشخيص لحن · الإصدار 6.3.0</strong><button type="button" data-ld-close aria-label="إغلاق">×</button></div>
   <div class="ld-grid" id="lahnDiagnosticsStats"></div>
   <pre class="ld-report" id="lahnDiagnosticsReport"></pre>
   <div class="ld-actions"><button class="primary" type="button" data-ld-export>تصدير تقرير JSON</button><button type="button" data-ld-copy>نسخ ملخص الفحص</button><button type="button" data-ld-close>إغلاق</button></div>
@@ -63488,7 +63488,7 @@ window.LahnChannelTest = (() => {
 <script id="lahn-126-diagnostics">
 (function(){
  'use strict';
- const VERSION='1.3.5';
+ const VERSION='6.3.0';
  const modal=()=>document.getElementById('lahnDiagnosticsModal');
  const safe=(fn,fallback)=>{try{return fn()}catch(_){return fallback}};
  const getTracks=()=>safe(()=>typeof DB!=='undefined'&&DB.lib?Object.entries(DB.lib).map(([path,meta])=>({path,...meta})):[],[]);
@@ -63521,7 +63521,7 @@ window.LahnChannelTest = (() => {
  document.addEventListener('click',async e=>{
   if(e.target.closest('#lahnDiagnosticsOpen')){open();return}
   if(e.target.closest('[data-ld-close]')){close();return}
-  if(e.target.closest('[data-ld-export]')){const blob=new Blob([JSON.stringify(build(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Lahn-Diagnostics-1.3.5.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
+  if(e.target.closest('[data-ld-export]')){const blob=new Blob([JSON.stringify(build(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Lahn-Diagnostics-6.3.0.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
   if(e.target.closest('[data-ld-copy]')){const d=build(),summary='Lahn '+VERSION+' | Songs: '+d.library.tracks+' | Playlists: '+d.library.playlists+' | Favorites: '+d.library.favorites+' | Storage: '+d.storage.localStorageApprox;try{await navigator.clipboard.writeText(summary)}catch(_){const a=document.createElement('textarea');a.value=summary;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}return}
   if(e.target===modal())close();
  });
