@@ -73868,7 +73868,7 @@ $('ldFile').onchange=()=>{const f=$('ldFile').files[0];const c=cur();if(!f||!c)r
 document.addEventListener('click',e=>{const av=e.target.closest('.sp-avatar,.ap-more,.lahn-av');if(av){e.preventDefault();e.stopPropagation();menu(!$('lahnDrawer').classList.contains('on'));return;}
 const b=null;if(b){const a=b.dataset.a;m.classList.remove('on');if(a==='settings'){const s=document.querySelector('.nv[data-v="settings"]');s&&s.click();}else{LS.removeItem('lahn_session');if(a==='out')LS.removeItem('lahn_guest');show();}return;}
 },true);
-const start=()=>{colors();setInterval(colors,700);if(!cur()&&!LS.lahn_guest)show();paint();};
+const start=()=>{colors();setInterval(colors,700);/* Desktop build: open straight into the library. Sign-in stays in Settings and the profile drawer. */paint();};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
