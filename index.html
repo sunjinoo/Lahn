@@ -74326,5 +74326,207 @@ html[data-display-mode] body.space-theme.space-theme[data-display-mode] footer.b
 }
 </style>
 <style id="lahn-hide-skins-css">html body .settings-page > .lahn-hide-skins,html body .settings-page .lahn-hide-skins{display:none!important}</style>
+<!-- ===== لحن — إصلاح القائمة الجانبية على الكمبيوتر (تمرير + تنسيق + طي) ===== -->
+<style id="lx-side-desktop-css">
+@media (min-width: 861px) {
+  /* 1) القائمة الجانبية كلها عمود واحد بيتحرك، فمفيش خيار بيتقطع */
+  .side.panel {
+    position: relative;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--w), .24) transparent;
+    padding: 8px !important;
+    gap: 1px;
+  }
+  .side.panel > * { flex-shrink: 0; }
+  .side.panel > #pls {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    min-height: 0;
+    margin: 2px 0 6px;
+  }
+  /* 2) سكرول بار رفيع وهادي بدل بتاع المتصفح */
+  .side.panel::-webkit-scrollbar { width: 10px; height: 10px; }
+  .side.panel::-webkit-scrollbar-track { background: transparent; margin: 8px 0; }
+  .side.panel::-webkit-scrollbar-thumb {
+    background: rgba(var(--w), .16);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    transition: background .18s;
+  }
+  .side.panel:hover::-webkit-scrollbar-thumb { background: rgba(var(--w), .3); background-clip: padding-box; }
+  .side.panel:active::-webkit-scrollbar-thumb { background: rgba(var(--w), .44); background-clip: padding-box; }
+
+  /* 3) الإعدادات تفضل في الآخر، وبتوصلها بالسكرول لو الشاشة قصيرة */
+  .side.panel > .nv[data-v="settings"] {
+    margin-top: auto !important;
+    border-top: 1px solid var(--line);
+    padding-top: 10px !important;
+    border-radius: 0 0 14px 14px !important;
+  }
+  .side.panel > .nv { padding: 8px 12px; }
+  .side.panel > .sh { padding: 10px 12px 4px; border-top: 1px solid var(--line); margin-top: 4px; }
+  .side.panel > .brand { padding: 4px 10px 10px; }
+
+  /* 4) عدد أغاني كل قايمة + رسالة لما مفيش قوائم */
+  #pls .lx-count {
+    margin-inline-start: auto;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--mute);
+    font-variant-numeric: tabular-nums;
+    padding-inline-start: 6px;
+    flex: none;
+  }
+  #pls .lx-empty { font-size: 12px; color: var(--mute); opacity: .8; }
+
+  /* 5) زرار طي القائمة */
+  .side-toggle {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--mute);
+    background: rgba(var(--w), .06);
+    z-index: 6;
+    transition: background .15s, color .15s, transform .2s;
+  }
+  .side-toggle:hover { color: var(--text); background: rgba(var(--w), .14); }
+
+  /* 6) وضع مطوي: شريط أيقونات رفيع */
+  .app.side-collapsed { grid-template-columns: 82px 1fr; }
+  .app.side-collapsed .side.panel { padding: 8px 6px !important; }
+  .app.side-collapsed .side .brand { display: none; }
+  .app.side-collapsed .side .nv { justify-content: center; padding: 10px 0; }
+  .app.side-collapsed .side .nv > span { display: none; }
+  .app.side-collapsed .side .sh { justify-content: center; padding: 12px 0 6px; }
+  .app.side-collapsed .side .sh > span { display: none; }
+  .app.side-collapsed #today { display: none !important; }
+  .app.side-collapsed #pls .lx-count,
+  .app.side-collapsed #pls .lx-empty { display: none !important; }
+  .app.side-collapsed .side-toggle {
+    position: static;
+    order: -1;
+    align-self: center;
+    margin: 2px 0 10px;
+    transform: rotate(180deg);
+  }
+}
+@media (max-width: 860px) {
+  .side-toggle { display: none !important; }
+}
+</style>
+<script id="lx-side-desktop-js">
+(function () {
+  'use strict';
+  var LS = 'ng_side_collapsed';
+  var app = document.querySelector('.app');
+  var side = document.querySelector('.side');
+  if (!app || !side) return;
+
+  /* ---------- طي / فرد القائمة ---------- */
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'side-toggle';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>';
+  side.appendChild(btn);
+
+  function applyCollapsed(v) {
+    app.classList.toggle('side-collapsed', !!v);
+    btn.title = v ? 'فرد القائمة الجانبية (Ctrl+B)' : 'طي القائمة الجانبية (Ctrl+B)';
+    btn.setAttribute('aria-label', v ? 'فرد القائمة الجانبية' : 'طي القائمة الجانبية');
+    btn.setAttribute('aria-expanded', v ? 'false' : 'true');
+    try { localStorage[LS] = v ? '1' : '0'; } catch (_) {}
+  }
+  var startCollapsed = false;
+  try { startCollapsed = localStorage[LS] === '1'; } catch (_) {}
+  applyCollapsed(startCollapsed);
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    applyCollapsed(!app.classList.contains('side-collapsed'));
+  });
+  addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'b' || e.key === 'B')) {
+      if (matchMedia('(max-width: 860px)').matches) return;
+      e.preventDefault();
+      applyCollapsed(!app.classList.contains('side-collapsed'));
+    }
+  });
+
+  /* ---------- أسماء الخيارات كـ tooltip (مهمة في الوضع المطوي) ---------- */
+  function labelTitles() {
+    var items = side.querySelectorAll('.nv[data-v]');
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.title) continue;
+      var sp = it.querySelector('span');
+      if (sp && sp.textContent.trim()) it.title = sp.textContent.trim();
+    }
+  }
+  labelTitles();
+
+  /* ---------- عدد أغاني كل قايمة + رسالة القوائم الفاضية ---------- */
+  var decorating = false;
+  function decorate() {
+    if (decorating) return;
+    var root = document.getElementById('pls');
+    if (!root) return;
+    decorating = true;
+    try {
+      var lists = (typeof DB !== 'undefined' && DB && DB.lists) ? DB.lists : {};
+      var buttons = root.querySelectorAll('button[data-v^="pl:"]');
+      for (var i = 0; i < buttons.length; i++) {
+        var b = buttons[i];
+        var name = b.getAttribute('data-v').slice(3);
+        var n = (lists[name] || []).length;
+        var badge = b.querySelector('.lx-count');
+        if (!badge) {
+          badge = document.createElement('i');
+          badge.className = 'lx-count';
+          b.appendChild(badge);
+        }
+        var txt = String(n);
+        if (badge.textContent !== txt) badge.textContent = txt;
+      }
+      var empty = root.querySelector('.lx-empty');
+      if (!Object.keys(lists).length) {
+        if (!empty) {
+          empty = document.createElement('div');
+          empty.className = 'lx-empty';
+          empty.textContent = 'مفيش قوائم لسه — اضغط +';
+          root.appendChild(empty);
+        }
+      } else if (empty) {
+        empty.remove();
+      }
+    } catch (_) {}
+    decorating = false;
+  }
+
+  if (typeof window.renderSide === 'function') {
+    var origRender = window.renderSide;
+    window.renderSide = function () {
+      var r = origRender.apply(this, arguments);
+      try { decorate(); labelTitles(); } catch (_) {}
+      return r;
+    };
+  }
+  decorate();
+  var pls = document.getElementById('pls');
+  if (pls && window.MutationObserver) {
+    new MutationObserver(function () { decorate(); }).observe(pls, { childList: true });
+  }
+})();
+</script>
+
 </body>
 </html>
